@@ -356,11 +356,26 @@ $('#shopBtn').onclick=()=>{if(playing())openShop()};
 $('#pulseBtn').onclick=()=>usePulse();
 $('#saveBtn').onclick=()=>{if(playing())renderSaveMenu('game')};
 const joystick=$('#joystick'),stick=$('#stick');let joyId=null;
-joystick.addEventListener('pointerdown',e=>{joyId=e.pointerId;joystick.setPointerCapture(e.pointerId);moveJoy(e)});
-joystick.addEventListener('pointermove',e=>{if(joyId===e.pointerId)moveJoy(e)});
-function moveJoy(e){const r=joystick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy),m=Math.min(34,d);if(d){dx=dx/d*m;dy=dy/d*m}stick.style.transform=`translate(${dx}px,${dy}px)`;state.keys.d=dx>8;state.keys.a=dx<-8;state.keys.s=dy>8;state.keys.w=dy<-8}
-function endJoy(){joyId=null;stick.style.transform='';state.keys.w=state.keys.a=state.keys.s=state.keys.d=false}
+function moveJoy(e){
+ if(!playing())return;
+ const r=joystick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ let dx=e.clientX-cx,dy=e.clientY-cy;
+ const d=Math.hypot(dx,dy),limit=Math.max(22,r.width*.31);
+ if(d>limit){dx=dx/d*limit;dy=dy/d*limit}
+ stick.style.transform=`translate(${dx}px,${dy}px)`;
+ const threshold=Math.max(5,r.width*.055);
+ state.keys.d=dx>threshold;state.keys.a=dx<-threshold;
+ state.keys.s=dy>threshold;state.keys.w=dy<-threshold;
+}
+function endJoy(e){
+ if(e&&joyId!==null&&e.pointerId!==joyId)return;
+ joyId=null;stick.style.transform='translate(0px,0px)';
+ state.keys.w=state.keys.a=state.keys.s=state.keys.d=false;
+}
+joystick.addEventListener('pointerdown',e=>{if(joyId!==null)return;e.preventDefault();joyId=e.pointerId;joystick.setPointerCapture?.(e.pointerId);moveJoy(e)});
+joystick.addEventListener('pointermove',e=>{if(joyId===e.pointerId){e.preventDefault();moveJoy(e)}});
 joystick.addEventListener('pointerup',endJoy);joystick.addEventListener('pointercancel',endJoy);
+joystick.addEventListener('lostpointercapture',endJoy);
 const mobileVac=$('#mobileVac');
 mobileVac.addEventListener('pointerdown',e=>{e.preventDefault();mobileVac.classList.add('active');state.mobileVac=true});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])mobileVac.addEventListener(ev,()=>{mobileVac.classList.remove('active');state.mobileVac=false});
