@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050812">
+  <meta name="description" content="LUNARIA: juego 3D cooperativo para limpiar la Luna, con mejoras, seis sectores y un jefe final.">
+  <title>LUNARIA · Operación Luna Limpia</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050812'/%3E%3Cpath d='M46 38a18 18 0 0 1-20-22 18 18 0 1 0 20 22Z' fill='%23d7ff5f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-logo" viewBox="0 0 24 24"><path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z"/><path d="M18.2 3.2v3.4M16.5 4.9h3.4"/></symbol>
+      <symbol id="i-polvo" viewBox="0 0 24 24"><path d="M11 2.5c.7 5.2 2.8 7.3 8 8-5.2.7-7.3 2.8-8 8-.7-5.2-2.8-7.3-8-8 5.2-.7 7.3-2.8 8-8Z"/><path d="M19 15.5v4M17 17.5h4"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12 8 5.2Z"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+      <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m16 9 6 6M22 9l-6 6"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H3v2a4 4 0 0 0 4 4M17 6h4v2a4 4 0 0 1-4 4"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M18 6h2M4 12h2M11 12h9M4 18h7M16 18h4"/><circle cx="15.5" cy="6" r="2"/><circle cx="8.5" cy="12" r="2"/><circle cx="13.5" cy="18" r="2"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.8"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5"/></symbol>
+      <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7Z"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+      <symbol id="i-meteoro" viewBox="0 0 24 24"><path d="M2.5 2.5 11 11M8 2.5l4 4M2.5 8l4 4"/><path d="m16 10.5 1.9 3.8 4.1.6-3 2.9.7 4.2-3.7-2-3.7 2 .7-4.2-3-2.9 4.1-.6L16 10.5Z"/></symbol>
+      <symbol id="i-hielo" viewBox="0 0 24 24"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M9 4l3 2 3-2M9 20l3-2 3 2M4 10l2 2-1 3M20 10l-2 2 1 3"/></symbol>
+      <symbol id="i-mancha" viewBox="0 0 24 24"><path d="M12 3c3 0 4.5 2.5 6 2.7 2 .3 3.5 2.2 3 4.8-.4 2-1.8 2.6-1.6 4.7.2 2.3-1.7 4.3-4.2 4.2-2.2-.1-2.8 1.9-5.2 1.9-2.6 0-4.3-2-4.1-4.3.1-2.1-1.9-2.6-2.5-4.8-.7-2.7 1-4.6 3-4.9C8.6 7.8 9.2 3 12 3Z"/><circle cx="9.4" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10.8" r=".9" fill="currentColor" stroke="none"/><path d="M9.2 14.8c1.7 1.3 3.9 1.3 5.6 0"/></symbol>
+      <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z"/></symbol>
+      <symbol id="i-calavera" viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-8 8c0 2.6 1.2 4.3 3 5.4V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3.6c1.8-1.1 3-2.8 3-5.4a8 8 0 0 0-8-8Z"/><circle cx="9" cy="11" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="11" r="1.6" fill="currentColor" stroke="none"/><path d="M10.5 17v2M13.5 17v2"/></symbol>
+      <symbol id="i-boquilla" viewBox="0 0 24 24"><path d="M3 5h7a4 4 0 0 1 4 4v2"/><path d="M10 11h10l-2.2 5.5H13L10 19V11Z"/><path d="M15.5 16.5V21M13 21h5"/></symbol>
+      <symbol id="i-cepillo" viewBox="0 0 24 24"><path d="M14 4l6 6-9 9H5v-6l9-9Z"/><path d="M12 6l6 6M8 15l3 3"/></symbol>
+      <symbol id="i-botas" viewBox="0 0 24 24"><path d="M7 3v9l-3 4v4h8v-4l4-2c2-1 2-4 0-5l-4-1V3H7Z"/><path d="M4 17h8"/></symbol>
+      <symbol id="i-manguera" viewBox="0 0 24 24"><path d="M3 9h5a3 3 0 0 1 3 3v2a3 3 0 0 0 3 3h5"/><path d="M16 14l3 3-3 3"/><rect x="2" y="6" width="4" height="6" rx="1"/></symbol>
+      <symbol id="i-iman" viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4H6Z"/><path d="M6 8h4M14 8h4"/></symbol>
+      <symbol id="i-rayo" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+      <symbol id="i-escoba" viewBox="0 0 24 24"><path d="M14 3l7 7M16 5 8 13M6 15l3 3-4 3-2-2 3-4Z"/><path d="M8 13l3 3"/></symbol>
+      <symbol id="i-fuego" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-6.8 0-2.8-1.5-4.7-3.5-6.3C14 7.5 13 5 13 2c-2 2.2-3 4.3-3 6.5 0 1.4.5 2.6 1 3.8-1.5-.7-2.2-2-2.5-3.5C6.5 10.5 5 12.8 5 15.2 5 19.3 8 22 12 22Z"/></symbol>
+      <symbol id="i-llave" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12 20 3M17 6l3 3M14 9l2 2"/></symbol>
+      <symbol id="i-engranaje" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.8"/><path d="M12 2v3.2M12 18.8V22M4.9 4.9l2.3 2.3M16.8 16.8l2.3 2.3M2 12h3.2M18.8 12H22M4.9 19.1l2.3-2.3M16.8 7.2l2.3-2.3"/></symbol>
+      <symbol id="i-bandera" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></symbol>
+      <symbol id="i-brillo" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+      <symbol id="i-infinito" viewBox="0 0 24 24"><path d="M8 12c-2.2-2.5-6-1.2-6 1s3.8 3.5 6 1l8-4c2.2-2.5 6-1.2 6 1s-3.8 3.5-6 1l-8-4Z"/></symbol>
+      <symbol id="i-destello" viewBox="0 0 24 24"><path d="M11 2.5c.7 5.2 2.8 7.3 8 8-5.2.7-7.3 2.8-8 8-.7-5.2-2.8-7.3-8-8 5.2-.7 7.3-2.8 8-8Z"/><path d="M19 15.5v4M17 17.5h4"/></symbol>
+      <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5M12 17.2v.3"/></symbol>
+      <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 2.5 4 6v6c0 4.8 3.4 8 8 9.5 4.6-1.5 8-4.7 8-9.5V6l-8-3.5Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    </defs>
+  </svg>
+
+  <canvas id="scene" aria-label="Escena 3D de la Luna"></canvas>
+
+  <!-- ===================== PANTALLA DE INICIO ===================== -->
+  <div id="landing" class="landing">
+    <header class="landing-top">
+      <div class="brand">
+        <span class="brand-mark"><svg class="icon"><use href="#i-logo"/></svg></span>
+        <span class="brand-text">LUNARIA<small>Operación Luna Limpia</small></span>
+      </div>
+      <nav class="landing-nav" aria-label="Navegación principal">
+        <button class="nav-btn" data-open-info="ayuda"><svg class="icon"><use href="#i-book"/></svg><span>Cómo jugar</span></button>
+        <button class="nav-btn" data-open-info="campana"><svg class="icon"><use href="#i-trophy"/></svg><span>Progreso</span><span class="nav-badge" id="nav-logros">0/16</span></button>
+        <button class="icon-btn" id="btn-sonido-inicio" aria-label="Activar o silenciar sonido"><svg class="icon"><use href="#i-sound-on"/></svg></button>
+      </nav>
+    </header>
+
+    <main class="landing-main">
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> OPERACIÓN LUNA LIMPIA <span class="sep">·</span> COOPERATIVO 1–4</div>
+        <h1>Devuelve su <span class="hl">brillo</span> a la Luna.</h1>
+        <p class="hero-sub">El polvo estelar ha cubierto la superficie lunar. Pilota tu aspiradora orbital, une fuerzas con tu tripulación y purifica seis sectores hasta llegar al mismísimo núcleo.</p>
+        <div class="feature-chips">
+          <span class="chip"><svg class="icon"><use href="#i-users"/></svg>Hasta 4 astronautas</span>
+          <span class="chip"><svg class="icon"><use href="#i-sliders"/></svg>60 mejoras</span>
+          <span class="chip"><svg class="icon"><use href="#i-luna"/></svg>6 sectores</span>
+          <span class="chip"><svg class="icon"><use href="#i-calavera"/></svg>Jefe final</span>
+        </div>
+
+        <div class="play-card">
+          <div class="play-row">
+            <label class="field grow" for="input-nombre">
+              <span class="field-label">Tu nombre de astronauta</span>
+              <input id="input-nombre" type="text" maxlength="16" autocomplete="nickname" spellcheck="false" placeholder="Astronauta">
+            </label>
+            <div class="field">
+              <span class="field-label">Color de traje</span>
+              <div id="color-swatches" class="swatches" role="radiogroup" aria-label="Color de traje"></div>
+            </div>
+          </div>
+          <div class="play-row">
+            <label class="field grow" for="select-sector">
+              <span class="field-label">Sector de salida</span>
+              <div class="select-wrap">
+                <select id="select-sector"></select>
+                <svg class="icon select-chevron"><use href="#i-chevron"/></svg>
+              </div>
+            </label>
+            <div class="field field-stats">
+              <span class="field-label">Tu progreso</span>
+              <div class="mini-stats">
+                <span><svg class="icon gold"><use href="#i-polvo"/></svg><b id="landing-polvo">0</b></span>
+                <span><svg class="icon mint"><use href="#i-sliders"/></svg><b id="landing-mejoras">0/60</b></span>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-solo" class="btn btn-lime btn-xl">
+            <svg class="icon solid"><use href="#i-play"/></svg>
+            <span>Jugar solo</span>
+            <span class="btn-note">Campaña · <span id="solo-sector-label">Sector 1</span></span>
+          </button>
+
+          <div class="mp-row">
+            <button id="btn-crear" class="btn btn-cyan"><svg class="icon"><use href="#i-users"/></svg><span>Crear sala</span></button>
+            <div class="join-group">
+              <input id="input-codigo" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CÓDIGO" aria-label="Código de sala">
+              <button id="btn-unir" class="btn btn-ghost-cyan">Unirse</button>
+            </div>
+          </div>
+          <div id="landing-status" class="landing-status" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <aside class="mission-preview" id="mision-preview" aria-label="Vista previa del sector">
+        <!-- JS -->
+      </aside>
+    </main>
+
+    <footer class="landing-foot">
+      <div class="foot-left">
+        <span class="foot-pill"><svg class="icon"><use href="#i-users"/></svg>Cooperativo online con código</span>
+        <span class="foot-pill"><svg class="icon"><use href="#i-check"/></svg>Sin descargas · guardado automático</span>
+      </div>
+      <div class="foot-right">
+        <span id="landing-prestigio"></span>
+        <button id="btn-renacer" class="link-btn oculto">Renacer</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================== HUD DE JUEGO ===================== -->
+  <section id="hud" class="hud oculto" aria-label="Interfaz de juego">
+    <div class="hud-topleft">
+      <div class="mission-card panel">
+        <div class="mission-top">
+          <span class="sector-chip" id="hud-sector-chip">SECTOR 1/6</span>
+          <span class="mission-event" id="hud-evento"><svg class="icon"><use href="#i-luna"/></svg><span>Sin anomalías</span></span>
+        </div>
+        <div class="mission-name-row">
+          <h2 id="hud-sector-nombre">Mar de la Tranquilidad</h2>
+          <span class="diff-pill" id="hud-sector-diff">Fácil</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-track"><div class="progress-fill" id="hud-progress-fill"></div></div>
+          <div class="progress-label"><span><b id="hud-pct">0%</b> limpio</span><span id="hud-objetivo">meta 55%</span></div>
+        </div>
+        <div class="boss-bar oculto" id="boss-bar">
+          <div class="boss-head"><span><svg class="icon"><use href="#i-calavera"/></svg> La Gran Mancha</span><b id="boss-hp-label">100%</b></div>
+          <div class="boss-track"><div class="boss-fill" id="boss-fill"></div></div>
+        </div>
+        <div class="minimap-wrap">
+          <canvas id="minimap" width="256" height="128"></canvas>
+          <span class="minimap-label">MAPA DE PUREZA</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-topright">
+      <div class="room-card panel" id="room-card">
+        <div class="room-head">
+          <span class="room-status-dot" id="room-dot"></span>
+          <span class="room-status-text" id="room-status-text">Modo solitario</span>
+          <span class="room-code" id="room-code">SOLO</span>
+          <button class="icon-mini" id="btn-copiar" title="Copiar invitación" aria-label="Copiar invitación"><svg class="icon"><use href="#i-copy"/></svg></button>
+        </div>
+        <div class="room-players" id="room-players"></div>
+      </div>
+      <div class="hud-actions">
+        <button class="hud-icon-btn" id="btn-hud-mision" title="Cuaderno de misión (M)" aria-label="Cuaderno de misión"><svg class="icon"><use href="#i-target"/></svg></button>
+        <button class="hud-icon-btn" id="btn-hud-menu" title="Menú (Esc)" aria-label="Menú"><svg class="icon"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+
+    <div id="hud-banner" class="hud-banner" role="status" aria-live="polite">
+      <div class="banner-icon"><svg class="icon"><use id="banner-icon-use" href="#i-luna"/></svg></div>
+      <div class="banner-text"><b id="banner-title"></b><span id="banner-sub"></span></div>
+    </div>
+
+    <div id="hud-combo" class="combo-pill" aria-live="off"><svg class="icon"><use href="#i-fuego"/></svg><span id="combo-text">COMBO ×1.0</span></div>
+
+    <div class="hud-bottom">
+      <div class="player-card panel">
+        <div class="player-avatar" id="player-avatar"><svg class="icon"><use href="#i-logo"/></svg></div>
+        <div class="player-info">
+          <div class="player-name-row"><b id="player-name">Astronauta</b><span class="host-tag" id="player-host-tag">ANFITRIÓN</span></div>
+          <div class="dust-row"><svg class="icon gold"><use href="#i-polvo"/></svg><b id="player-dust">0</b><span>polvo estelar</span><span class="dust-rate" id="player-dust-rate"></span></div>
+          <div class="player-stats-mini"><span>Limpieza <b id="player-cleaned">0%</b></span><span>Combo máx. <b id="player-combo-max">×1.0</b></span></div>
+        </div>
+      </div>
+
+      <div class="controls-hint" id="controls-hint">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> moverse</span>
+        <span><kbd>Clic izq.</kbd> aspirar</span>
+        <span><kbd>Clic der.</kbd> cámara</span>
+        <span><kbd>Espacio</kbd> auto-aspirar</span>
+        <span><kbd>U</kbd> mejoras</span>
+      </div>
+
+      <div class="hud-bottom-right">
+        <button class="btn-upgrades" id="btn-upgrades" aria-label="Abrir mejoras">
+          <span class="btn-up-icon"><svg class="icon"><use href="#i-sliders"/></svg></span>
+          <span class="btn-up-text"><b>Mejoras</b><small id="btn-upgrades-sub">0 disponibles</small></span>
+          <span class="up-badge oculto" id="up-badge">0</span>
+          <kbd>U</kbd>
+        </button>
+      </div>
+    </div>
+
+    <div id="touch-controls" class="touch-controls">
+      <div id="joystick" class="joystick" aria-label="Palanca de movimiento"><div class="joystick-base"></div><div class="joystick-knob" id="joystick-knob"></div></div>
+      <button id="btn-touch-clean" class="touch-clean" aria-label="Aspirar"><svg class="icon"><use href="#i-boquilla"/></svg><b>Limpiar</b></button>
+    </div>
+    <div id="float-layer" class="float-layer"></div>
+  </section>
+
+  <!-- ===================== MODALES ===================== -->
+  <div id="modal-mejoras" class="modal modal-drawer oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-mejoras">
+    <div class="drawer-card">
+      <div class="drawer-head">
+        <div class="drawer-title">
+          <span class="eyebrow">LABORATORIO ORBITAL</span>
+          <h2 id="titulo-mejoras">Mejoras</h2>
+          <p>Invierte tu polvo estelar. Las mejoras se conservan entre sectores y partidas.</p>
+        </div>
+        <div class="drawer-dust"><svg class="icon gold"><use href="#i-polvo"/></svg><b id="drawer-dust">0</b><span>polvo disponible</span></div>
+        <button class="icon-btn modal-close" data-close="mejoras" aria-label="Cerrar mejoras"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="drawer-grid" id="upgrades-grid"></div>
+      <div class="drawer-foot"><span><kbd>U</kbd> o <kbd>Esc</kbd> para cerrar</span><span id="drawer-hint"></span></div>
+    </div>
+  </div>
+
+  <div id="modal-info" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="info-title">
+    <div class="modal-card info-card">
+      <div class="modal-head">
+        <div><span class="eyebrow">CUADERNO DE A BORDO</span><h2 id="info-title">Camino lunar</h2></div>
+        <button class="icon-btn modal-close" data-close="info" aria-label="Cerrar"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="info-tabs" role="tablist">
+        <button class="info-tab" data-info-tab="campana" role="tab"><svg class="icon"><use href="#i-luna"/></svg>Camino lunar</button>
+        <button class="info-tab" data-info-tab="logros" role="tab"><svg class="icon"><use href="#i-trophy"/></svg>Logros</button>
+        <button class="info-tab" data-info-tab="ayuda" role="tab"><svg class="icon"><use href="#i-book"/></svg>Cómo jugar</button>
+      </div>
+      <div class="info-body" id="info-body"></div>
+    </div>
+  </div>
+
+  <div id="modal-menu" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <div class="modal-card menu-card">
+      <div class="modal-head">
+        <div><span class="eyebrow">PAUSA LUNAR</span><h2 id="menu-title">Menú</h2></div>
+        <button class="icon-btn modal-close" data-close="menu" aria-label="Cerrar menú"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="menu-room" id="menu-room-info"></div>
+      <div class="menu-list">
+        <button id="btn-menu-resume" class="menu-item"><span class="menu-ico"><svg class="icon solid"><use href="#i-play"/></svg></span><span><b>Reanudar</b><small>Seguir limpiando</small></span><kbd>Esc</kbd></button>
+        <button id="btn-menu-help" class="menu-item"><span class="menu-ico cyan"><svg class="icon"><use href="#i-book"/></svg></span><span><b>Cómo jugar</b><small>Controles, sectores y cooperativo</small></span></button>
+        <button id="btn-menu-sound" class="menu-item"><span class="menu-ico gold"><svg class="icon"><use id="menu-sound-icon" href="#i-sound-on"/></svg></span><span><b>Sonido</b><small id="menu-sound-label">Activado</small></span><span class="toggle-dot" id="menu-sound-dot"></span></button>
+        <button id="btn-menu-restart" class="menu-item"><span class="menu-ico coral"><svg class="icon"><use href="#i-reloj"/></svg></span><span><b>Reiniciar sector</b><small id="menu-restart-sub">Genera una Luna nueva</small></span></button>
+        <button id="btn-menu-exit" class="menu-item danger"><span class="menu-ico coral"><svg class="icon"><use href="#i-arrow-left"/></svg></span><span><b id="menu-exit-label">Volver al inicio</b><small id="menu-exit-sub">Tu progreso se guarda automáticamente</small></span></button>
+      </div>
+      <p class="menu-note" id="menu-note"></p>
+    </div>
+  </div>
+
+  <!-- ===================== RESUMEN DE SECTOR ===================== -->
+  <div id="overlay-resumen" class="overlay oculto" role="dialog" aria-modal="true" aria-labelledby="summary-title">
+    <div class="summary-card">
+      <div class="summary-rays"></div>
+      <span class="summary-badge" id="summary-badge">SECTOR PURIFICADO</span>
+      <h2 id="summary-title">¡Sector purificado!</h2>
+      <p id="summary-sub"></p>
+      <div class="summary-stats">
+        <div><span>Pureza final</span><b id="summary-pct">55%</b></div>
+        <div><span>Tiempo</span><b id="summary-time">00:00</b></div>
+        <div><span>Recompensa</span><b id="summary-reward" class="gold">+300</b></div>
+        <div><span>Polvo total</span><b id="summary-total">0</b></div>
+      </div>
+      <div class="summary-team">
+        <h3>Contribución de la tripulación</h3>
+        <div id="summary-team-list"></div>
+      </div>
+      <div class="summary-actions">
+        <button id="btn-summary-primary" class="btn btn-lime btn-lg"></button>
+        <button id="btn-summary-secondary" class="btn btn-ghost"></button>
+      </div>
+      <div id="summary-wait" class="summary-wait oculto"><span class="spinner"></span><span>Esperando al anfitrión…</span></div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="vendor/peerjs.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
